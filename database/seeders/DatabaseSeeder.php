@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\SchoolClass;
+use App\Models\Student;
+use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -21,5 +24,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        SchoolClass::factory(5)->create();
+
+        Teacher::factory(20)->create();
+
+        Student::factory(100)->create();
     }
 }
