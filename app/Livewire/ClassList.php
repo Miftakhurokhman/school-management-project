@@ -48,6 +48,14 @@ class ClassList extends Component
         $this->dispatch('close-modal');
     }
 
+    public function openStoreModal()
+    {
+        $this->reset(['class_number', 'selectedId']);
+        $this->resetErrorBag();
+
+        $this->dispatch('open-modal', id: 'classModal');
+    }
+
     public function openDetail($id)
     {
         $class = SchoolClass::findOrFail($id);

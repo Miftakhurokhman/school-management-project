@@ -1,88 +1,182 @@
 body {
-    overflow-x: hidden;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
 }
 
 #wrapper {
     display: flex;
     width: 100%;
+    height: 100vh;
+    overflow: hidden;
 }
 
 #sidebar-wrapper {
-    min-height: 100vh;
+    height: 100vh;
     width: 250px;
-    background-color: #343a40;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border-right: 1px solid #e9ecef;
     transition: margin .25s ease-out;
+    overflow-y: auto;
 }
 
 #sidebar-wrapper .sidebar-heading {
-    padding: 0.875rem 1.25rem;
+    padding: 1.5rem 1.25rem;
     font-size: 1.2rem;
-    color: white;
-    background-color: #212529;
+    font-weight: bold;
+    color: #333;
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 #sidebar-wrapper .list-group {
-    width: 250px;
+    width: 100%;
 }
 
 #page-content-wrapper {
-    width: 100%;
+    flex-grow: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+    padding: 0.75rem 1.5rem;
+    height: 70px;
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+#main-content-scroll {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+}
+
+.navbar .navbar-brand {
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar .input-group {
+    width: 250px;
+}
+
+.navbar .input-group-text, 
+.navbar .form-control {
+    border-radius: 8px;
+}
+
+.navbar .dropdown-toggle::after {
+    display: none;
+}
+
+.navbar .dropdown-item {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #4a5568;
+    transition: all 0.2s;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd;
+}
+
+.navbar .dropdown-menu {
+    border-radius: 12px;
+    min-width: 200px;
 }
 
 .list-group-item {
     background-color: transparent;
-    color: rgba(255, 255, 255, 0.8);
     border: none;
-    padding: 15px 20px;
+    padding: 12px 20px;
+    margin: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #6c757d !important; 
+    display: flex;
+    align-items: center;
+    text-decoration: none;
 }
 
 .list-group-item:hover {
-    background-color: #495057;
-    color: white;
+    background-color: #f0f4f8;
+    color: #0d6efd !important;
 }
 
 .list-group-item.active {
-    background-color: #0d6efd;
-    border: none;
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
 }
 
 .section-title {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    color: #6c757d;
-    padding: 15px 20px 5px;
-    font-weight: bold;
+    color: #adb5bd;
+    padding: 20px 25px 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
 }
 
-/* Warna teks link standar */
 .pagination-secondary .page-link {
-    color: #6c757d; /* Warna secondary Bootstrap */
+    color: #6c757d;
     border-color: #dee2e6;
     background-color: #fff;
     font-size: 0.875rem;
     padding: 0.5rem 0.75rem;
 }
 
-/* Efek Hover */
 .pagination-secondary .page-link:hover {
     color: #495057;
     background-color: #e9ecef;
     border-color: #dee2e6;
 }
 
-/* Warna saat tombol Aktif (Halaman yang dipilih) */
 .pagination-secondary .page-item.active .page-link {
-    background-color: #6c757d !important; /* Secondary solid */
+    background-color: #6c757d !important;
     border-color: #6c757d !important;
     color: #fff !important;
 }
 
-/* Menghilangkan shadow biru saat tombol diklik (focus) */
 .pagination-secondary .page-link:focus {
-    box-shadow: 0 0 0 0.25 margin-rgba(108, 117, 125, 0.25);
+    box-shadow: 0 0 0 0.25rem rgba(108, 117, 125, 0.25);
 }
 
-/* Gaya untuk tombol disabled */
 .pagination-secondary .page-item.disabled .page-link {
     color: #adb5bd;
+}
+
+.btn-logout-sidebar {
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.btn-logout-sidebar:hover {
+    background: #dc3545;
+    color: white;
+}
+
+#main-content-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+#main-content-scroll::-webkit-scrollbar-thumb {
+    background-color: #dee2e6;
+    border-radius: 10px;
+}
+
+#main-content-scroll::-webkit-scrollbar-track {
+    background: transparent;
 }

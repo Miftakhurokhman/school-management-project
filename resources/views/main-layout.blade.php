@@ -7,6 +7,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    @livewireStyles
     <title>Document</title>
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 </head>
@@ -44,21 +47,16 @@
 
 <body>
     <div class="d-flex" id="wrapper">
-        {{-- Sidebar --}}
         @livewire('navigation-menu')
 
-        <div id="page-content-wrapper">
-            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-                <div class="container-fluid">
-                    <span class="navbar-brand">Management System</span>
-                    <div class="ms-auto">
-                        <span class="text-muted small">Halo, Admin</span>
-                    </div>
-                </div>
+        <div id="page-content-wrapper" class="d-flex flex-column">
+            <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top">
             </nav>
 
-            <div class="container-fluid p-4">
-                @yield('content')
+            <div id="main-content-scroll" class="flex-grow-1 overflow-auto">
+                <div class="container-fluid p-4">
+                    @yield('content')
+                </div>
             </div>
         </div>
     </div>
