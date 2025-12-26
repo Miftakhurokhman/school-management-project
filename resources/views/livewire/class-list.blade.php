@@ -1,4 +1,15 @@
 <div>
+    <x-modal id="addClassModal" title="Tambah Kelas Baru" action="store">
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="class_name">Nama Kelas</label>
+            <input type="number" min="1" class="form-control @error('class_number') is-invalid @enderror"
+                wire:model.defer="class_number">
+
+            @error('class_number')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </x-modal>
     <div class="card shadow-sm border-0 rounded-3">
         @if ($classes->isEmpty())
             <div class="card-body text-center p-5">
@@ -13,9 +24,9 @@
                         <thead class="bg-light">
                             <tr class="text-secondary">
                                 <th class="ps-4 py-3 text-uppercase small fw-bold"
-                                    style="width: 20%; letter-spacing: 1px; width: 20%">No</th>
+                                    style="letter-spacing: 1px; width: 5%">No</th>
                                 <th class="py-3 text-uppercase small fw-bold"
-                                    style="width: 20%; letter-spacing: 1px; width: 65%">Nama Kelas</th>
+                                    style="letter-spacing: 1px; width: 65%">Nama Kelas</th>
                                 <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px; width: 15%">
                                     Tindakan</th>
 
@@ -27,48 +38,25 @@
 
                                     <td class="py-3 ps-4">
                                         <div class="fw-semibold text-dark">
-                                            {{ $classIndex + 1 }}
+                                            {{ $classes->firstItem() + $classIndex }}
                                         </div>
                                     </td>
                                     <td class="py-3">
                                         <div class="fw-semibold text-dark">{{ $class->class_name }}</div>
                                     </td>
                                     <td class="py-3">
-                                        <div class="d-flex justify-content-center align-items-center gap-1">
-                                            <button type="button"
-                                                onclick="event.stopPropagation(); deleteModal('. $c->id .')"
-                                                data-bs-toggle="modal" data-bs-target="#secondConfirmModal"
-                                                class="btn rounded-circle btn-outline-danger p-2">
-                                                <div class="d-flex justify-content-center align-items-center"
-                                                    style="width: 20px; height:20px">
-                                                    <svg width="20" height="20" viewBox="0 0 21 20"
-                                                        fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <g clip-path="url(#clip0_2386_13188)">
-                                                            <path d="M2.92863 5.20996H4.56435H17.6501" stroke="#7D7D7D"
-                                                                stroke-width="1.63571" stroke-linecap="round"
-                                                                stroke-linejoin="round" />
-                                                            <path
-                                                                d="M7.01792 5.2099V3.57419C7.01792 3.14037 7.19025 2.72432 7.49701 2.41757C7.80376 2.11081 8.21981 1.93848 8.65363 1.93848H11.9251C12.3589 1.93848 12.7749 2.11081 13.0817 2.41757C13.3884 2.72432 13.5608 3.14037 13.5608 3.57419V5.2099M16.0143 5.2099V16.6599C16.0143 17.0937 15.842 17.5098 15.5353 17.8165C15.2285 18.1233 14.8124 18.2956 14.3786 18.2956H6.20006C5.76624 18.2956 5.35019 18.1233 5.04344 17.8165C4.73668 17.5098 4.56435 17.0937 4.56435 16.6599V5.2099H16.0143Z"
-                                                                stroke="#7D7D7D" stroke-width="1.63571"
-                                                                stroke-linecap="round" stroke-linejoin="round" />
-                                                            <path d="M8.65363 9.29932V14.2065" stroke="#7D7D7D"
-                                                                stroke-width="1.63571" stroke-linecap="round"
-                                                                stroke-linejoin="round" />
-                                                            <path d="M11.9251 9.29932V14.2065" stroke="#7D7D7D"
-                                                                stroke-width="1.63571" stroke-linecap="round"
-                                                                stroke-linejoin="round" />
-                                                        </g>
-                                                        <defs>
-                                                            <clipPath id="clip0_2386_13188">
-                                                                <rect width="19.6286" height="19.6286" fill="white"
-                                                                    transform="translate(0.47506 0.303223)" />
-                                                            </clipPath>
-                                                        </defs>
-                                                    </svg>
-
-                                                </div>
-                                            </button>
-                                        </div>
+                                        <button type="button" wire:click="openDetail({{ $class->id }})"
+                                            class="btn rounded-circle btn-outline-info p-2">
+                                            <div class="d-flex justify-content-center align-items-center"
+                                                style="width: 20px; height:20px">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                    height="16" fill="currentColor" class="bi bi-info-lg"
+                                                    viewBox="0 0 16 16">
+                                                    <path
+                                                        d="m9.708 6.075-3.024.379-.108.502.595.108c.387.093.464.232.38.619l-.975 4.577c-.255 1.183.14 1.74 1.067 1.74.72 0 1.554-.332 1.933-.789l.116-.549c-.263.232-.65.325-.905.325-.363 0-.494-.255-.402-.704zm.091-2.755a1.32 1.32 0 1 1-2.64 0 1.32 1.32 0 0 1 2.64 0" />
+                                                </svg>
+                                            </div>
+                                        </button>
                                     </td>
                                 </tr>
                             @endforeach
@@ -76,6 +64,28 @@
                     </table>
                 </div>
             </div>
+            <x-detail-and-edit-modal
+    id="classDetailModal"
+    :isEdit="$isEdit"
+>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Nama Kelas</label>
+        <input
+            type="text"
+            class="form-control"
+            wire:model.defer="class_name"
+            @disabled(!$isEdit)
+        >
+    </div>
+</x-detail-and-edit-modal>
+
         @endif
     </div>
+    @if (!$classes->isEmpty())
+        <div class="card-footer bg-white border-top p-3">
+            <div class="d-flex justify-content-end">
+                {{ $classes->links('vendor.pagination.custom-bootstrap') }}
+            </div>
+        </div>
+    @endif
 </div>

@@ -19,7 +19,7 @@ class SchoolClassFactory extends Factory
     public function definition(): array
     {
         return [
-            'class_name' => 'Class ' . self::$queue++,
+            'class_name' => 'Kelas ' . self::$queue++,
             'created_at' => now(),
             'updated_at' => now(),
         ];

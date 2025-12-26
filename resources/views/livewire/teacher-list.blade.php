@@ -1,4 +1,68 @@
 <div>
+    <x-modal id="addTeacherModal" title="Tambah Guru Baru" action="store">
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="first_name">Nama Depan</label>
+            <input type="text" class="form-control @error('first_name') is-invalid @enderror"
+                wire:model.defer="first_name">
+
+            @error('first_name')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="last_name">Nama Belakang</label>
+            <input type="text" class="form-control @error('last_name') is-invalid @enderror"
+                wire:model.defer="last_name">
+
+            @error('last_name')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="nip">NIP</label>
+            <input type="text" class="form-control @error('nip') is-invalid @enderror"
+                wire:model.defer="nip">
+
+            @error('nip')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="gender">Jenis Kelamin</label>
+            <select name="gender" id="gender" class="form-select @error('gender') is-invalid @enderror"
+                wire:model.defer="gender">
+                <option value="">Pilih Jenis Kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            @error('gender')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="class_id">Kelas</label>
+            <select name="class_id" id="class_id" class="form-select @error('class_id') is-invalid @enderror"
+                wire:model.defer="class_id">
+                <option value="">Pilih Kelas</option>
+                @foreach ($listClasses as $classData)
+                    <option value="{{ $classData->id }}">{{ $classData->class_name }}</option>
+                @endforeach
+            </select>
+
+            @error('class_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </x-modal>
+
+
+
     <div class="card shadow-sm border-0 rounded-3">
         @if ($classes->isEmpty())
             <div class="card-body text-center p-5">
