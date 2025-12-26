@@ -81,8 +81,8 @@ class ClassList extends Component
 
         if (
             SchoolClass::where('class_name', $className)
-                ->where('id', '!=', $this->selectedId)
-                ->exists()
+            ->where('id', '!=', $this->selectedId)
+            ->exists()
         ) {
             $this->addError('class_number', 'Kelas sudah ada');
             return;
@@ -101,9 +101,29 @@ class ClassList extends Component
 
     public function delete()
     {
-        SchoolClass::findOrFail($this->selectedId)->delete();
+        $class = SchoolClass::find($this->selectedId);
 
-        $this->dispatch('toast', type: 'success', message: 'Kelas berhasil dihapus');
+        if ($class) {
+            // Cek apakah masih ada siswa atau guru di kelas ini
+            $hasStudents = $class->students()->exists();
+            $hasTeachers = $class->teachers()->exists();
+
+            if ($hasStudents || $hasTeachers) {
+                $this->dispatch(
+                    'toast',
+                    type: 'danger',
+                    message: 'Kelas tidak bisa dihapus karena masih memiliki data Siswa atau Guru di dalamnya.'
+                );
+                $this->dispatch('close-modal');
+                return;
+            }
+
+            $class->delete();
+            $this->dispatch('toast', type: 'success', message: 'Kelas berhasil dihapus');
+        } else {
+            $this->dispatch('toast', type: 'danger', message: 'Data tidak ditemukan');
+        }
+
         $this->dispatch('close-modal');
     }
 
