@@ -13,7 +13,6 @@ class ClassList extends Component
     public $selectedId;
     public $class_number;
     public $isEdit = false;
-    public $class_name;
 
     protected $rules = [
         'class_number' => 'required|integer|min:1',
@@ -23,6 +22,7 @@ class ClassList extends Component
     {
         $this->reset(['class_number', 'selectedId']);
         $this->resetErrorBag();
+        $this->isEdit = false;
 
         $this->dispatch('open-modal', id: 'classModal');
     }
@@ -52,9 +52,10 @@ class ClassList extends Component
     {
         $class = SchoolClass::findOrFail($id);
 
-        $this->selectedId   = $id;
-        $this->class_name   = $class->class_name;
-        $this->isEdit       = false;
+        $this->class_number = (int) str_replace('Kelas ', '', $class->class_name);
+
+        $this->selectedId = $id;
+        $this->isEdit = false;
 
         $this->dispatch('open-modal', id: 'classDetailModal');
     }
@@ -63,20 +64,33 @@ class ClassList extends Component
     {
         $this->isEdit = true;
     }
+
     public function update()
     {
-        $this->validate([
-            'class_name' => 'required|string'
-        ]);
+        $this->validate();
+
+        $className = 'Kelas ' . $this->class_number;
+
+        if (
+            SchoolClass::where('class_name', $className)
+                ->where('id', '!=', $this->selectedId)
+                ->exists()
+        ) {
+            $this->addError('class_number', 'Kelas sudah ada');
+            return;
+        }
 
         SchoolClass::where('id', $this->selectedId)
-            ->update(['class_name' => $this->class_name]);
+            ->update([
+                'class_name' => $className
+            ]);
 
         $this->isEdit = false;
 
         $this->dispatch('toast', type: 'success', message: 'Kelas berhasil diperbarui');
         $this->dispatch('close-modal');
     }
+
     public function delete()
     {
         SchoolClass::findOrFail($this->selectedId)->delete();
@@ -84,7 +98,6 @@ class ClassList extends Component
         $this->dispatch('toast', type: 'success', message: 'Kelas berhasil dihapus');
         $this->dispatch('close-modal');
     }
-
 
     public function render()
     {

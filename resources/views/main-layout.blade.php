@@ -10,6 +10,37 @@
     <title>Document</title>
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 </head>
+<script>
+    document.addEventListener('livewire:init', () => {
+
+        Livewire.on('open-modal', ({
+            id
+        }) => {
+            const el = document.getElementById(id)
+            if (!el) return
+
+            const modal = bootstrap.Modal.getOrCreateInstance(el)
+            modal.show()
+        })
+
+        Livewire.on('close-modal', () => {
+            document.activeElement?.blur()
+
+            document.querySelectorAll('.modal.show').forEach(el => {
+                const modal = bootstrap.Modal.getInstance(el)
+                modal?.hide()
+            })
+        })
+    })
+
+    document.addEventListener('hidden.bs.modal', () => {
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove())
+        document.body.classList.remove('modal-open')
+        document.body.style.removeProperty('padding-right')
+    })
+</script>
+
+
 
 <body>
     <div class="d-flex" id="wrapper">
@@ -31,14 +62,9 @@
             </div>
         </div>
     </div>
-    
+
     <x-toast />
 
-    <script>
-        window.addEventListener('close-modal', event => {
-            $('.modal').modal('hide');
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
         integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
     </script>
