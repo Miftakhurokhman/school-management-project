@@ -25,4 +25,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/daftar-kelas', function() {
         return view('class-list');
     })->name('class.index');
+
+    Route::get('/daftar-siswa-dan-guru', function() {
+        return view('teacher-and-student-list');
+    })->name('student-and-teacher.index');
 });

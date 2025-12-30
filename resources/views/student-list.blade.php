@@ -1,5 +1,7 @@
 @extends('main-layout')
 
+@section('title', 'Daftar Siswa')
+
 @section('content')
     <div class="d-flex justify-content-between mb-4">
         <div>

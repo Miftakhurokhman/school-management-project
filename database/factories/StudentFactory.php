@@ -21,7 +21,7 @@ class StudentFactory extends Factory
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
             'date_of_birth' => $this->faker->date(),
-            'nisn' => $this->faker->unique()->numerify('#########'),
+            'nisn' => $this->faker->unique()->numerify('##########'),
             'gender' => $this->faker->randomElement(['Laki-laki', 'Perempuan']),
             'class_id' => SchoolClass::inRandomOrder()->first()->id,
             'place_of_birth' => $this->faker->city(),

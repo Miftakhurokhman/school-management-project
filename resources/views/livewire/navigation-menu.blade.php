@@ -24,7 +24,12 @@
             <i class="bi bi-person-badge me-2"></i> Daftar Guru
         </a>
 
-        {{-- Section Logout --}}
+        
+        <a href="/daftar-siswa-dan-guru" wire:navigate 
+           class="list-group-item list-group-item-action {{ request()->is('daftar-siswa-dan-guru') ? 'active' : '' }}">
+            <i class="bi bi-person-vcard me-2"></i> Daftar Siswa dan Guru
+        </a>
+
         <div class="mt-4 px-3">
             <button wire:click="logout" class="btn btn-outline-danger w-100 rounded-3 py-2 fw-semibold">
                 <i class="bi bi-box-arrow-right me-2"></i> Logout

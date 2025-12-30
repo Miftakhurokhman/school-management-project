@@ -151,8 +151,8 @@
                 <select {{ $isEdit ? '' : 'disabled' }} class="form-select @error('gender') is-invalid @enderror"
                     wire:model.defer="gender">
                     <option value="" disabled>Pilih Jenis Kelamin</option>
-                    <option value="L">Laki-laki</option>
-                    <option value="P">Perempuan</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
                 </select>
 
                 @error('gender')
