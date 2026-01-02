@@ -42,7 +42,7 @@ class StudentList extends Component
     public function render()
     {
         $classes = SchoolClass::has('students')->with(['students' => function ($query) {
-            $query->orderBy('first_name', 'asc');
+            $query->orderBy('first_name', 'asc')->with('studentParent');;
         }])
             ->orderBy('class_name', 'asc')
             ->paginate(1);

@@ -9,9 +9,12 @@
                             style="width: 20%; position: sticky; left: 0; z-index: 50;">
                             Nama Kelas
                         </th>
-                        <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px; width: 45%;">Nama
+                        <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px;">Nama
                             Lengkap</th>
-                        <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px; width: 20%;">
+                        @if ($dataFor == 'siswa')
+                            <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px;">Orang Tua</th>
+                        @endif
+                        <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px;">
                             {{ $dataFor === 'guru' ? 'NIP' : 'NISN' }}</th>
                         <th class="py-3 text-uppercase small fw-bold" style="letter-spacing: 1px;width: 15%;">Tindakan
                         </th>
@@ -52,10 +55,19 @@
                                             {{ $item->last_name }}</div>
                                     </div>
                                 </td>
+                                @if ($dataFor == 'siswa')
+                                    <td class="py-3">
+                                        <div class="fw-semibold text-dark">
+                                            {{ $item->studentParent->first_name ?? '-' }}
+                                            {{ $item->studentParent->first_name ?? '' }}</div>
+                                    </td>
+                                @endif
                                 <td class="py-3">
                                     <div class="fw-semibold text-dark">
                                         {{ $dataFor === 'guru' ? $item->nip : $item->nisn }}</div>
                                 </td>
+
+
                                 <td class="py-3">
                                     <button type="button" wire:click="openDetail({{ $item->id }})"
                                         class="btn rounded-circle btn-outline-info p-2">

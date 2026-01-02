@@ -23,4 +23,8 @@ class Student extends Model
     {
         return $this->belongsTo(SchoolClass::class, 'class_id');
     }
+
+    public function studentParent() {
+        return $this->hasOne(StudentParent::class, 'student_id');
+    }
 }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\SchoolClass;
 use App\Models\Student;
+use App\Models\StudentParent;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -30,5 +31,7 @@ class DatabaseSeeder extends Seeder
         Teacher::factory(20)->create();
 
         Student::factory(100)->create();
+
+        StudentParent::factory(20)->create();
     }
 }
